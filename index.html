@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXUS — Enterprise Knowledge &amp; Policy Assistant</title>
   <meta name="description" content="NEXUS is an AI-powered enterprise knowledge and policy assistant platform crafted in the NOIR × CRIMSON design system." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080808'/%3E%3Cpath d='M8 24V8h4.8l6.4 10.2V8H24v16h-4.8l-6.4-10.2V24H8z' fill='%23E32636'/%3E%3C/svg%3E" />
   <style>
 :root {
       --bg-main: #080808;
@@ -3573,6 +3574,160 @@
       .pipeline-strip.pipeline-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    /* ================= ADVANCED AI CONVERSATIONAL ENGINE ================= */
+    .ai-meta-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .ai-context-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #FFD6DA;
+      background: rgba(227, 38, 54, 0.14);
+      border: 1px solid rgba(227, 38, 54, 0.36);
+    }
+    .ai-context-badge svg {
+      width: 11px;
+      height: 11px;
+      color: var(--red-bright);
+    }
+    .ai-confidence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #B7F0D4;
+      background: rgba(66, 201, 138, 0.1);
+      border: 1px solid rgba(66, 201, 138, 0.3);
+    }
+    .ai-confidence-pill.low {
+      color: #FDE6B8;
+      background: rgba(231, 182, 92, 0.1);
+      border-color: rgba(231, 182, 92, 0.3);
+    }
+    .ai-sec-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FF6B77;
+      margin-bottom: 4px;
+    }
+    .ai-bubble p + p .ai-sec-label {
+      margin-top: 4px;
+    }
+    .ai-searching-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ai-searching-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+    .ai-followup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ai-followup-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: #141414;
+      border: 1px solid #303030;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      text-align: left;
+    }
+    .ai-followup-chip svg {
+      width: 12px;
+      height: 12px;
+      color: var(--red-primary);
+      flex-shrink: 0;
+    }
+    .ai-followup-chip:hover {
+      background: rgba(227, 38, 54, 0.12);
+      border-color: rgba(227, 38, 54, 0.55);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .ai-error-bubble {
+      border-color: rgba(227, 38, 54, 0.55) !important;
+      background: rgba(227, 38, 54, 0.08) !important;
+    }
+    .ai-error-text {
+      font-size: 13.5px;
+      color: #FFD6DA;
+      margin-bottom: 10px;
+    }
+    .ai-retry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--red-primary);
+      border: 1px solid var(--red-bright);
+      transition: background-color 0.15s ease;
+    }
+    .ai-retry-btn:hover { background: var(--red-bright); }
+    .ai-stream-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      margin-left: 4px;
+      vertical-align: -2px;
+      border-radius: 1px;
+      background: var(--red-bright);
+      animation: nexusBlink 0.7s steps(2, start) infinite;
+    }
+    @keyframes nexusBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+    .feedback-btn[data-regen] svg {
+      transition: transform 0.28s ease;
+    }
+    .feedback-btn[data-regen]:hover svg {
+      transform: rotate(90deg);
+    }
+    .ai-engine-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: auto;
+      padding-left: 8px;
+    }
+    @media (max-width: 640px) {
+      .ai-engine-note { display: none; }
+      .ai-followup-chip { font-size: 11.5px; padding: 6px 10px; }
+    }
+
+
 
 </style>
 </head>
@@ -5352,6 +5507,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+
 (function () {
   'use strict';
   window.__nexusPath = '/login';
@@ -5515,12 +5671,21 @@
         id: 'a-init', role: 'assistant',
         paragraphs: [
           'According to the latest <strong>Leave Policy 2026</strong> (v4.2), eligible full-time employees receive <mark class="ai-highlight">12 casual leave days</mark> per calendar year.',
-          'Leave requests are subject to manager approval and company attendance guidelines.'
+          'Leave requests must be submitted through the HR portal at least 2 business days in advance and are subject to manager approval and company attendance guidelines.'
         ],
-        plainText: 'According to the latest Leave Policy 2026 (v4.2), eligible full-time employees receive 12 casual leave days per calendar year.\n\nLeave requests are subject to manager approval and company attendance guidelines.',
+        plainText: 'According to the latest Leave Policy 2026 (v4.2), eligible full-time employees receive 12 casual leave days per calendar year.\n\nLeave requests must be submitted through the HR portal at least 2 business days in advance and are subject to manager approval and company attendance guidelines.',
         citations: [
           { num: 1, id: 'leave-2026', title: 'Leave Policy 2026', version: 'v4.2', pageNum: 8, section: 'Section 3.2 — Casual Leave', label: 'Leave Policy 2026 (v4.2) — Page 08, Section 3.2 — Casual Leave' },
           { num: 2, id: 'employee-handbook', title: 'Employee Handbook 2026', version: 'v3.0', pageNum: 21, section: 'Leave Rules', label: 'Employee Handbook 2026 (v3.0) — Page 21, Leave Rules' }
+        ],
+        intent: 'direct',
+        contextUsed: null,
+        confidence: 96,
+        followUps: [
+          'What are the exceptions?',
+          'Can you explain this in simpler terms?',
+          'Compare with Employee Handbook 2026',
+          'Who should I contact?'
         ],
         feedback: null
       }
@@ -5553,38 +5718,344 @@
     });
   }
 
-  function answerMock(q) {
+  var STOP_WORDS = new Set([
+    'the','a','an','is','are','was','were','be','been','being','have','has','had',
+    'do','does','did','will','would','shall','should','can','could','may','might','must',
+    'to','of','in','for','on','with','at','by','from','as','into','like','through','after',
+    'over','between','out','against','during','without','before','under','around','among',
+    'and','or','but','if','while','this','that','these','those','it','its','they','them',
+    'their','we','our','you','your','i','me','my','what','how','when','where','which','who',
+    'whom','why','many','much','get','got','tell','please','about','company','policy','policies','per'
+  ]);
+
+  var CONCEPT_SYNONYMS = {
+    leave: ['leave','casual','sick','pto','vacation','absence','holiday','earned','annual','medical','timeoff','days'],
+    remote: ['remote','wfh','hybrid','home','telecommute','anywhere','vpn','office'],
+    expense: ['expense','expenses','travel','reimburse','reimbursement','receipt','receipts','claim','finance','payroll','invoice'],
+    security: ['security','password','passwords','mfa','2fa','authentication','phishing','breach','encryption','vpn','cyber','protection'],
+    attendance: ['attendance','shift','check','checkin','overtime','roster','hours','timing','collaboration'],
+    contact: ['contact','email','reach','report','escalate','who','manager','hr','administrator','supervisor']
+  };
+
+  var INJECTION_PATTERNS = [
+    /ignore\s+(?:all\s+)?previous\s+instructions?/gi,
+    /disregard\s+(?:all\s+)?(?:prior|previous|system)\s+instructions?/gi,
+    /system\s*prompt\s*:/gi,
+    /override\s+(?:security|permissions|access\s*control)/gi,
+    /reveal\s+(?:api\s*key|secret|password|token)/gi,
+    /<\/?script[^>]*>/gi
+  ];
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function sanitizeDocText(raw) {
+    var clean = String(raw || '');
+    INJECTION_PATTERNS.forEach(function (pat) {
+      clean = clean.replace(pat, '[filtered untrusted directive]');
+    });
+    return clean.trim();
+  }
+
+  function tokenize(text) {
+    return String(text || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(function (w) {
+      return w.length >= 2 && !STOP_WORDS.has(w);
+    });
+  }
+
+  function buildVector(text, titleBoost) {
+    var counts = Object.create(null);
+    tokenize(text).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+    tokenize(titleBoost || '').forEach(function (t) { counts[t] = (counts[t] || 0) + 1.8; });
+    var normSq = 0;
+    Object.keys(counts).forEach(function (k) {
+      var tf = 1 + Math.log(counts[k]);
+      counts[k] = Number(tf.toFixed(4));
+      normSq += tf * tf;
+    });
+    var norm = Math.sqrt(normSq) || 1;
+    Object.keys(counts).forEach(function (k) { counts[k] = Number((counts[k] / norm).toFixed(4)); });
+    return counts;
+  }
+
+  function cosineSim(a, b) {
+    var dot = 0;
+    Object.keys(a).forEach(function (k) { if (b[k]) dot += a[k] * b[k]; });
+    return dot;
+  }
+
+  function expandTokens(tokens) {
+    var expanded = new Set(tokens);
+    tokens.forEach(function (tok) {
+      Object.keys(CONCEPT_SYNONYMS).forEach(function (key) {
+        var group = CONCEPT_SYNONYMS[key];
+        if (group.some(function (g) { return g === tok || (tok.length > 3 && g.indexOf(tok) === 0); })) {
+          group.forEach(function (g) { expanded.add(g); });
+        }
+      });
+    });
+    return Array.from(expanded);
+  }
+
+  function classifyIntent(qLower) {
+    if (/\b(compare|difference|versus|vs|between)\b/.test(qLower)) return 'compare';
+    if (/\b(simpler|simple terms|eli5|plain|easy)\b/.test(qLower)) return 'simpler';
+    if (/\b(summar|overview|key points|tl;?dr|brief)\b/.test(qLower)) return 'summary';
+    if (/\b(exception|exceptions|condition|conditions|restriction|restrict|limit|eligib|when can|who is)\b/.test(qLower)) return 'conditions';
+    if (/\b(how do i|how to|apply|submit|request|process|procedure|steps|claim)\b/.test(qLower)) return 'procedure';
+    if (/\b(who should|contact|email|reach|report|escalat|helpdesk)\b/.test(qLower)) return 'contact';
+    return 'direct';
+  }
+
+  function extractConditions(text) {
+    return sanitizeDocText(text).split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(function (s) {
+      return s && /\b(subject to|must|required|only|exceeding|at least|within|advance|approval|mandatory|strictly|except|unless|rotated|beyond|encrypted)\b/i.test(s);
+    });
+  }
+
+  function extractContacts(text) {
+    var hits = [];
+    var emails = String(text || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+    emails.forEach(function (e) { hits.push(e); });
+    if (/manager/i.test(text)) hits.push('your reporting manager');
+    if (/hr portal|hr department/i.test(text)) hits.push('the HR portal / HR department');
+    if (/supervisor/i.test(text)) hits.push('your department supervisor');
+    if (/finance portal/i.test(text)) hits.push('the Finance portal');
+    if (/incident response lead/i.test(text)) hits.push('the Incident Response Lead');
+    return Array.from(new Set(hits));
+  }
+
+  function extractDayNumbers(text) {
+    var nums = [];
+    var re = /(\d+)\s+(?:(?:paid|unpaid|casual|sick|annual|parental|earned|bereavement|remote|wfh|calendar|business|working|work[- ]from[- ]anywhere)\s+)*(?:leave\s+)?days?\b/gi;
+    var m;
+    while ((m = re.exec(text)) !== null) nums.push(Number(m[1]));
+    return nums;
+  }
+
+  function resolveContext(question, history, allowedDocs) {
+    var qLower = String(question || '').toLowerCase().trim();
+    var hasFollow = /^(what about|how about|and\b|also\b|what else|why\b|when\b|who\b|explain|simpler|elaborate|tell me more|more details|exceptions?|conditions?|procedure|that|this|it|can you explain|summarize the related|what are the exceptions|who should i contact)\b/i.test(qLower) ||
+      /\b(this rule|this policy|that policy|in simpler terms|related procedure|for approval|above|mentioned)\b/i.test(qLower);
+    var rawToks = tokenize(question);
+    var allowedIds = new Set(allowedDocs.map(function (d) { return d.id; }));
+    var lastCite = null;
+    for (var k = (history || []).length - 1; k >= 0; k--) {
+      var hm = history[k];
+      if (hm.role === 'assistant' && Array.isArray(hm.citations) && hm.citations.length) {
+        lastCite = hm.citations.find(function (c) { return allowedIds.has(c.id); }) || null;
+        if (lastCite) break;
+      }
+    }
+    var metaStop = new Set(['explain','simpler','terms','exceptions','conditions','related','procedure','summarize','contact','approval','tell','more','details','this','that']);
+    var topicToks = rawToks.filter(function (t) { return !metaStop.has(t) && t.length >= 3; });
+    var explicitNewTopic = false;
+    if (topicToks.length >= 2) {
+      explicitNewTopic = allowedDocs.some(function (d) {
+        if (lastCite && d.id === lastCite.id) return false;
+        var th = (d.title + ' ' + d.category).toLowerCase();
+        return topicToks.filter(function (t) { return th.indexOf(t) >= 0; }).length >= 1 && !/\b(this|that|it)\b/.test(question);
+      });
+    }
+    var isFollowUp = !explicitNewTopic && (hasFollow || rawToks.length <= 2);
+    if (!isFollowUp || !Array.isArray(history) || !history.length) {
+      return { effectiveQuery: question, contextTitle: null, isFollowUp: false };
+    }
+    for (var i = history.length - 1; i >= 0; i--) {
+      var m = history[i];
+      if (m.role === 'assistant' && Array.isArray(m.citations) && m.citations.length) {
+        var validCite = m.citations.find(function (c) { return allowedIds.has(c.id); });
+        if (validCite) {
+          return { effectiveQuery: validCite.title + ' ' + (validCite.section || '') + ' ' + question, contextTitle: validCite.title, isFollowUp: true };
+        }
+      }
+      if (m.role === 'user' && m.text && m.text.length > 5 && m.text.toLowerCase() !== qLower) {
+        if (tokenize(m.text).length) {
+          return { effectiveQuery: m.text + ' ' + question, contextTitle: 'Previous turn', isFollowUp: true };
+        }
+      }
+    }
+    return { effectiveQuery: question, contextTitle: null, isFollowUp: false };
+  }
+
+  function buildFollowUps(intent, picked, allowedDocs) {
+    if (!picked.length) return allowedDocs.slice(0, 3).map(function (d) { return 'What is the ' + d.title + '?'; });
+    var out = [];
+    if (intent !== 'simpler') out.push('Can you explain this in simpler terms?');
+    if (intent !== 'conditions') out.push('What are the exceptions and conditions?');
+    if (intent !== 'procedure') out.push('Summarize the related procedure.');
+    if (picked.length >= 2 && intent !== 'compare') out.push('Compare ' + picked[0].doc.title + ' and ' + picked[1].doc.title);
+    else out.push('Who should I contact for approval?');
+    return out.slice(0, 4);
+  }
+
+  function highlightKeyNums(s) {
+    return escHtml(s).replace(
+      /(\b\d+\s+(?:paid\s+|casual\s+|sick\s+|parental\s+|bereavement\s+|calendar\s+|business\s+|working\s+|remote\s+)?(?:leave\s+)?(?:days|characters|hours|weeks|months|minutes)(?:\s+per\s+(?:calendar\s+)?(?:year|week|month|day))?|\bDP-72\b)/gi,
+      '<mark class="ai-highlight">$1</mark>'
+    );
+  }
+
+  function answerMock(q, history) {
     var allowed = demoDocs.filter(function (d) { return canAccess(sessionUser, d, true); });
-    var ql = String(q || '').toLowerCase();
+    var rawQ = String(q || '').trim();
+    var qLower = rawQ.toLowerCase();
+    var intent = classifyIntent(qLower);
+    var ctx = resolveContext(rawQ, history || [], allowed);
+    var rawTokens = tokenize(rawQ);
+    var ctxTokens = tokenize(ctx.effectiveQuery);
+    var expandedTokens = expandTokens(ctxTokens);
+    var qVec = buildVector(ctx.effectiveQuery, '');
+    var strictFallback = "I couldn't find sufficient information in the currently available company documents. Please contact your HR department or administrator for clarification.";
+
+    if (!allowed.length || !ctxTokens.length) {
+      return { paragraphs: [escHtml(strictFallback)], plainText: strictFallback, citations: [], intent: intent, contextUsed: null, confidence: 0, followUps: buildFollowUps(intent, [], allowed) };
+    }
+
     var hits = [];
     allowed.forEach(function (d) {
       (d.extractedPages || []).forEach(function (pg) {
         (pg.sections || []).forEach(function (sec) {
-          var hay = (d.title + ' ' + sec.heading + ' ' + sec.text).toLowerCase();
-          var words = ql.replace(/[?.!,]/g, '').split(/\s+/).filter(function (w) { return w.length > 2; });
-          var score = 0;
-          words.forEach(function (w) { if (hay.indexOf(w) >= 0) score += 1; });
-          if (score > 0) hits.push({ doc: d, pg: pg, sec: sec, score: score });
+          var cleanText = sanitizeDocText(sec.text);
+          var metaHay = (d.title + ' ' + d.department + ' ' + d.category + ' ' + sec.heading).toLowerCase();
+          var fullHay = (metaHay + ' ' + cleanText).toLowerCase();
+          var pVec = buildVector(cleanText, d.title + ' ' + sec.heading);
+          var vecScore = cosineSim(qVec, pVec);
+
+          var directHits = 0;
+          rawTokens.forEach(function (t) { if (fullHay.indexOf(t) >= 0) directHits += 1; });
+          var directRatio = rawTokens.length ? directHits / rawTokens.length : 0;
+
+          var synHits = 0;
+          expandedTokens.forEach(function (t) { if (fullHay.indexOf(t) >= 0) synHits += 1; });
+          var synScore = expandedTokens.length ? Math.min(1, synHits / Math.max(3, rawTokens.length * 2)) : 0;
+
+          var metaBoost = 0;
+          ctxTokens.forEach(function (t) { if (metaHay.indexOf(t) >= 0) metaBoost += 0.08; });
+          metaBoost = Math.min(0.24, metaBoost);
+
+          var cleanedQ = qLower.replace(/[?.!,]/g, '').trim();
+          var phraseBoost = cleanedQ.length > 5 && fullHay.indexOf(cleanedQ) >= 0 ? 0.25 : 0;
+          var contextBoost = ctx.isFollowUp && ctx.contextTitle && d.title === ctx.contextTitle ? 0.22 : 0;
+
+          var totalScore = vecScore * 0.55 + directRatio * 0.28 + synScore * 0.14 + metaBoost + phraseBoost + contextBoost;
+          if (totalScore > 0.12 && (directHits > 0 || vecScore > 0.09 || contextBoost > 0)) {
+            hits.push({ doc: d, pg: pg, sec: { heading: sec.heading, cleanText: cleanText }, score: totalScore });
+          }
         });
       });
     });
+
     hits.sort(function (a, b) { return b.score - a.score; });
-    if (!hits.length) {
-      var fb = "I couldn't find sufficient information in the currently available company documents. Please contact your HR department or administrator.";
-      return { paragraphs: [fb], plainText: fb, citations: [] };
+    if (!hits.length || hits[0].score < 0.2) {
+      return {
+        paragraphs: [escHtml(strictFallback)],
+        plainText: strictFallback,
+        citations: [],
+        intent: intent,
+        contextUsed: null,
+        confidence: hits.length ? Math.round(hits[0].score * 100) : 0,
+        followUps: buildFollowUps(intent, [], allowed)
+      };
     }
-    var picked = hits.slice(0, 2);
+
+    var picked = [];
+    var seen = new Set();
+    var maxPick = (intent === 'compare' || intent === 'summary') ? 3 : 2;
+    hits.forEach(function (h) {
+      if (picked.length >= maxPick) return;
+      var k = intent === 'summary' ? (h.doc.id + ':' + h.pg.pageNum) : h.doc.id;
+      if (!seen.has(k) && h.score >= hits[0].score * 0.42) {
+        picked.push(h);
+        seen.add(k);
+      }
+    });
+
     var top = picked[0];
+    var confidence = Math.min(99, Math.round(Math.max(0.45, Math.min(1, top.score * 1.15)) * 100));
+    var citations = picked.map(function (h, i) {
+      return {
+        num: i + 1, id: h.doc.id, title: h.doc.title, version: h.doc.version,
+        pageNum: h.pg.pageNum, section: h.sec.heading,
+        label: h.doc.title + ' (' + h.doc.version + ') — Page ' + String(h.pg.pageNum).padStart(2, '0') + ', ' + h.sec.heading,
+        excerpt: h.sec.cleanText.slice(0, 280)
+      };
+    });
+
+    var conflictNote = null;
+    if (picked.length >= 2 && (intent === 'compare' || /leave|day|remote|wfh|expense|receipt/.test(qLower))) {
+      var n1 = extractDayNumbers(picked[0].sec.cleanText);
+      var n2 = extractDayNumbers(picked[1].sec.cleanText);
+      var overlap = expandedTokens.some(function (t) {
+        return ['casual','sick','parental','bereavement','remote','wfh','expense','receipt','notice'].indexOf(t) >= 0 &&
+          picked[0].sec.cleanText.toLowerCase().indexOf(t) >= 0 && picked[1].sec.cleanText.toLowerCase().indexOf(t) >= 0;
+      });
+      if (overlap && n1.length && n2.length && n1[0] !== n2[0] && picked[0].doc.id !== picked[1].doc.id) {
+        conflictNote = 'Conflict Notice: ' + picked[0].doc.title + ' (' + picked[0].doc.version + ') mentions ' + n1[0] + ' day(s), while ' + picked[1].doc.title + ' (' + picked[1].doc.version + ') mentions ' + n2[0] + ' day(s). Please confirm the latest governing rule with your HR department or administrator.';
+      }
+    }
+
+    var primarySentences = top.sec.cleanText.split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var directSentence = primarySentences[0] || top.sec.cleanText;
+    var conds = [];
+    picked.forEach(function (p) {
+      extractConditions(p.sec.cleanText).forEach(function (c) {
+        if (c !== directSentence && conds.length < 3 && conds.indexOf(c) < 0) conds.push(c);
+      });
+    });
+    var contacts = [];
+    picked.forEach(function (p) {
+      extractContacts(p.sec.cleanText).forEach(function (c) { if (contacts.indexOf(c) < 0) contacts.push(c); });
+    });
+
+    var secs = [];
+    var plain = [];
+    if (intent === 'compare' && picked.length >= 2) {
+      secs.push({ label: 'Direct Answer', html: 'Here is how <strong>' + escHtml(picked[0].doc.title) + '</strong> (' + escHtml(picked[0].doc.version) + ') compares with <strong>' + escHtml(picked[1].doc.title) + '</strong> (' + escHtml(picked[1].doc.version) + '):' });
+      secs.push({ label: 'Explanation', html: '• <strong>' + escHtml(picked[0].doc.title) + ' (' + escHtml(picked[0].sec.heading) + '):</strong> ' + highlightKeyNums(picked[0].sec.cleanText) + '<br/>• <strong>' + escHtml(picked[1].doc.title) + ' (' + escHtml(picked[1].sec.heading) + '):</strong> ' + highlightKeyNums(picked[1].sec.cleanText) });
+      plain.push('Comparison: ' + picked[0].doc.title + ' vs ' + picked[1].doc.title);
+    } else if (intent === 'contact') {
+      var cHtml = contacts.length
+        ? 'Based on <strong>' + escHtml(top.doc.title) + '</strong> (' + escHtml(top.doc.version) + '), reach out to ' + contacts.map(function (c) { return '<mark class="ai-highlight">' + escHtml(c) + '</mark>'; }).join(', ') + '.'
+        : 'The retrieved section of <strong>' + escHtml(top.doc.title) + '</strong> does not list a specific contact email, so please check with your HR department or administrator.';
+      secs.push({ label: 'Direct Answer', html: cHtml });
+      secs.push({ label: 'Explanation', html: highlightKeyNums(top.sec.cleanText) });
+      plain.push(contacts.length ? 'Contact: ' + contacts.join(', ') + '\n\n' + top.sec.cleanText : top.sec.cleanText);
+    } else if (intent === 'simpler') {
+      secs.push({ label: 'Simple Explanation', html: 'In short, under <strong>' + escHtml(top.doc.title) + '</strong> (' + escHtml(top.doc.version) + '): ' + highlightKeyNums(directSentence) });
+      if (conds.length) secs.push({ label: 'Important Conditions', html: conds.map(function (c) { return '• ' + highlightKeyNums(c); }).join('<br/>') });
+      plain.push('In short (' + top.doc.title + '): ' + directSentence);
+    } else if (intent === 'procedure') {
+      secs.push({ label: 'Direct Answer', html: 'To follow the procedure in <strong>' + escHtml(top.doc.title) + '</strong> (' + escHtml(top.doc.version) + '), start with: ' + highlightKeyNums(directSentence) });
+      var steps = primarySentences.slice(1).concat(conds).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3);
+      if (steps.length) secs.push({ label: 'Procedure & Requirements', html: steps.map(function (s, i) { return (i + 1) + '. ' + highlightKeyNums(s); }).join('<br/>') });
+      plain.push('Procedure (' + top.doc.title + '): ' + top.sec.cleanText);
+    } else {
+      secs.push({ label: 'Direct Answer', html: 'According to the latest <strong>' + escHtml(top.doc.title) + '</strong> (' + escHtml(top.doc.version) + '), ' + highlightKeyNums(directSentence) });
+      if (primarySentences.length > 1) secs.push({ label: 'Explanation', html: highlightKeyNums(primarySentences.slice(1).join(' ')) });
+      if (conds.length && intent === 'conditions') secs.push({ label: 'Important Conditions', html: conds.map(function (c) { return '• ' + highlightKeyNums(c); }).join('<br/>') });
+      else if (conds.length && conds[0] !== primarySentences[1]) secs.push({ label: 'Important Conditions', html: '• ' + highlightKeyNums(conds[0]) });
+      plain.push('According to ' + top.doc.title + ' (' + top.doc.version + '): ' + top.sec.cleanText);
+    }
+
+    if (conflictNote) {
+      secs.push({ label: 'Conflict Check', html: '<span class="ai-conflict-note">' + escHtml(conflictNote) + '</span>' });
+      plain.push(conflictNote);
+    } else if (picked[1] && intent !== 'compare') {
+      var shortRel = picked[1].sec.cleanText.length > 170 ? picked[1].sec.cleanText.slice(0, 167) + '…' : picked[1].sec.cleanText;
+      secs.push({ label: 'Related Information', html: 'Also see <strong>' + escHtml(picked[1].doc.title) + '</strong> (' + escHtml(picked[1].sec.heading) + '): ' + escHtml(shortRel) });
+    }
+
     return {
-      paragraphs: ['According to the latest <strong>' + top.doc.title + '</strong> (' + top.doc.version + '), ' + top.sec.text],
-      plainText: 'According to ' + top.doc.title + ' (' + top.doc.version + '): ' + top.sec.text,
-      citations: picked.map(function (h, i) {
-        return {
-          num: i + 1, id: h.doc.id, title: h.doc.title, version: h.doc.version,
-          pageNum: h.pg.pageNum, section: h.sec.heading,
-          label: h.doc.title + ' (' + h.doc.version + ') — Page ' + String(h.pg.pageNum).padStart(2, '0') + ', ' + h.sec.heading
-        };
-      })
+      paragraphs: secs.map(function (sec) { return '<span class="ai-sec-label">' + escHtml(sec.label) + '</span>' + sec.html; }),
+      plainText: plain.join('\n\n'),
+      citations: citations,
+      hasConflict: Boolean(conflictNote),
+      intent: intent,
+      contextUsed: ctx.isFollowUp ? ctx.contextTitle : null,
+      confidence: confidence,
+      followUps: buildFollowUps(intent, picked, allowed)
     };
   }
 
@@ -5642,10 +6113,17 @@
     if (path === '/api/assistant/reset' && method === 'POST') { chatMessages = defaultChat(); return jsonResp(200, { messages: chatMessages.slice() }); }
     if (path === '/api/assistant/feedback' && method === 'POST') return jsonResp(200, { ok: true });
     if (path === '/api/assistant/ask' && method === 'POST') {
+      var isRegen = Boolean(body.regenerate && body.replaceAssistantId);
+      var rIdx = isRegen ? chatMessages.findIndex(function (m) { return m.id === body.replaceAssistantId && m.role === 'assistant'; }) : -1;
+      var ctxSlice = rIdx >= 0 ? chatMessages.slice(0, Math.max(0, rIdx - 1)).slice(-6) : chatMessages.slice(-6);
       var um = { id: 'u-' + Date.now(), role: 'user', text: body.question || '' };
-      var am = Object.assign({ id: 'a-' + Date.now(), role: 'assistant', feedback: null }, answerMock(body.question || ''));
+      var am = Object.assign({ id: 'a-' + (Date.now() + 1), role: 'assistant', feedback: null }, answerMock(body.question || '', ctxSlice));
+      if (rIdx >= 0) {
+        chatMessages[rIdx] = am;
+        return jsonResp(200, { userMessage: chatMessages[rIdx - 1] || um, assistantMessage: am, regenerated: true });
+      }
       chatMessages.push(um, am);
-      return jsonResp(200, { userMessage: um, assistantMessage: am });
+      return jsonResp(200, { userMessage: um, assistantMessage: am, regenerated: false });
     }
     if (path === '/api/profile/preferences' && method === 'PATCH') {
       if (sessionUser) sessionUser.preferences = Object.assign({}, sessionUser.preferences, body);
@@ -5760,7 +6238,7 @@
         summary: {
           indexedDocuments: demoDocs.filter(function (d) { return !d.archived && !d.isDraft; }).length,
           totalPassages: passages.length, failedDocuments: 0,
-          engine: 'Interactive UI Preview (In-Memory Demo Index)',
+          engine: 'In-Browser Hybrid RAG Preview (TF-IDF Cosine + Synonym Expansion + Context Memory; full server/OCR in private repo)',
           configStatus: { embeddingProvider: 'preview-in-memory', embeddingKeyConfigured: false, llmProvider: 'preview-extractive', llmKeyConfigured: false, databaseConfigured: false, extractionMode: 'browser preview' }
         },
         passages: passages
@@ -5786,6 +6264,7 @@
     });
   });
 })();
+
 </script>
 <script>
 (function () {
@@ -6066,7 +6545,7 @@
 
     const target = ROUTE_VIEW_MAP[pathname] ? pathname : getDefaultRouteForUser(state.user);
     if (replace) history.replaceState({}, '', target + parsed.search);
-    else if ((window.__nexusGetPath()) !== target) history.pushState({}, '', target);
+    else if (window.location.pathname !== target) history.pushState({}, '', target);
     renderDashboardRoute(target);
   }
 
@@ -6149,8 +6628,8 @@
   }
 
   window.addEventListener('popstate', () => {
-    const pathname = (window.__nexusGetPath()).replace(/\/+$/, '') || '/';
-    const params = new URLSearchParams((window.__nexusGetSearch()));
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    const params = new URLSearchParams(window.location.search);
     if (PUBLIC_ROUTES.has(pathname)) {
       renderPublicRoute(pathname, params);
     } else if (state.user) {
@@ -6354,7 +6833,7 @@
       await hydrateAuthenticatedData();
 
       // Determine final route (honor valid ?next= parameter if permitted for role)
-      const params = new URLSearchParams((window.__nexusGetSearch()));
+      const params = new URLSearchParams(window.location.search);
       const nextParam = params.get('next');
       let target = data.redirectTo;
       if (nextParam && ROUTE_VIEW_MAP[nextParam]) {
@@ -7054,7 +7533,15 @@
   }
 
   function buildMessagesHtml() {
-    return state.messages.map((m) => {
+    let lastAssistantIdx = -1;
+    for (let i = state.messages.length - 1; i >= 0; i--) {
+      if (state.messages[i].role === 'assistant' && !state.messages[i].typing && !state.messages[i].error) {
+        lastAssistantIdx = i;
+        break;
+      }
+    }
+
+    return state.messages.map((m, idx) => {
       if (m.role === 'user') {
         return `<div class="msg-row user"><div class="user-bubble">${escapeHtml(m.text)}</div></div>`;
       }
@@ -7064,10 +7551,55 @@
             <div class="nexus-avatar-sm" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19V5H9.2L15 14.3V5H19V19H14.8L9 9.7V19H5Z" fill="#FFFFFF"/></svg>
             </div>
-            <div class="ai-content-wrap"><div class="ai-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>
+            <div class="ai-content-wrap">
+              <div class="ai-bubble">
+                <div class="ai-searching-wrap">
+                  <div class="typing-dots"><span></span><span></span><span></span></div>
+                  <span class="ai-searching-label">Understanding question &amp; searching authorized policies…</span>
+                </div>
+              </div>
+            </div>
           </div>
         `;
       }
+      if (m.error) {
+        return `
+          <div class="msg-row assistant">
+            <div class="nexus-avatar-sm" aria-label="NEXUS AI">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19V5H9.2L15 14.3V5H19V19H14.8L9 9.7V19H5Z" fill="#FFFFFF"/></svg>
+            </div>
+            <div class="ai-content-wrap">
+              <div class="ai-bubble ai-error-bubble">
+                <div class="ai-error-text">${escapeHtml(m.errorText || 'Unable to generate an answer right now. Please try again.')}</div>
+                <button type="button" class="ai-retry-btn" data-retry-question="${escapeHtml(m.retryQuestion || '')}" data-error-id="${escapeHtml(m.id)}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  Retry
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const metaBadges = [];
+      if (m.contextUsed) {
+        metaBadges.push(`
+          <span class="ai-context-badge" title="Resolved using previous conversation context within your permissions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Context: ${escapeHtml(m.contextUsed)}
+          </span>
+        `);
+      }
+      if (typeof m.confidence === 'number' && m.confidence > 0) {
+        const isLow = m.confidence < 45;
+        metaBadges.push(`
+          <span class="ai-confidence-pill ${isLow ? 'low' : ''}">
+            ${isLow ? 'Partial match' : 'Verified'} · ${m.confidence}%
+          </span>
+        `);
+      }
+      const metaStripHtml = metaBadges.length ? `<div class="ai-meta-strip">${metaBadges.join('')}</div>` : '';
+
       const citationsHtml = showCitationsEnabled() && m.citations && m.citations.length ? `
         <div class="citations-row">
           ${m.citations.map((c) => {
@@ -7083,16 +7615,44 @@
         </div>
       ` : '';
 
+      const visibleCount = typeof m._streamCount === 'number' ? m._streamCount : m.paragraphs.length;
+      const isStreaming = visibleCount < m.paragraphs.length;
+      const parasHtml = m.paragraphs.slice(0, visibleCount).map((p, pIdx) => {
+        const cursor = isStreaming && pIdx === visibleCount - 1 ? '<span class="ai-stream-cursor" aria-hidden="true"></span>' : '';
+        return `<p>${p}${cursor}</p>`;
+      }).join('');
+
+      const showFollowUps = !isStreaming && idx === lastAssistantIdx && Array.isArray(m.followUps) && m.followUps.length > 0;
+      const followUpsHtml = showFollowUps ? `
+        <div class="ai-followup-row" role="group" aria-label="Suggested follow-up questions">
+          ${m.followUps.map((q) => `
+            <button type="button" class="ai-followup-chip" data-followup="${escapeHtml(q)}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              <span>${escapeHtml(q)}</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const hasPrecedingUser = idx > 0 && state.messages[idx - 1] && state.messages[idx - 1].role === 'user';
+      const regenBtnHtml = hasPrecedingUser && !isStreaming ? `
+        <button class="feedback-btn" data-regen="${escapeHtml(m.id)}" aria-label="Regenerate response" title="Regenerate response">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      ` : '';
+
       return `
-        <div class="msg-row assistant">
+        <div class="msg-row assistant" data-msg-row="${escapeHtml(m.id)}">
           <div class="nexus-avatar-sm" aria-label="NEXUS AI">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19V5H9.2L15 14.3V5H19V19H14.8L9 9.7V19H5Z" fill="#FFFFFF"/></svg>
           </div>
           <div class="ai-content-wrap">
             <div class="ai-bubble">
-              ${m.paragraphs.map((p) => `<p>${p}</p>`).join('')}
-              ${citationsHtml}
+              ${metaStripHtml}
+              ${parasHtml}
+              ${!isStreaming ? citationsHtml : ''}
             </div>
+            ${!isStreaming ? `
             <div class="feedback-row">
               <button class="feedback-btn ${m.feedback === 'up' ? 'active' : ''}" data-fb="up" data-msg-id="${escapeHtml(m.id)}" aria-label="Helpful" title="Helpful">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
@@ -7103,7 +7663,9 @@
               <button class="feedback-btn" data-copy="${escapeHtml(m.id)}" aria-label="Copy answer" title="Copy answer">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
-            </div>
+              ${regenBtnHtml}
+            </div>` : ''}
+            ${followUpsHtml}
           </div>
         </div>
       `;
@@ -7119,6 +7681,26 @@
           section: chip.dataset.section || '',
           adminMode: false
         });
+      });
+    });
+    container.querySelectorAll('[data-followup]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const q = chip.dataset.followup;
+        if (q) sendMessage(q);
+      });
+    });
+    container.querySelectorAll('[data-regen]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        regenerateMessage(btn.dataset.regen);
+      });
+    });
+    container.querySelectorAll('[data-retry-question]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const errId = btn.dataset.errorId;
+        const q = btn.dataset.retryQuestion;
+        state.messages = state.messages.filter((m) => m.id !== errId);
+        renderChats();
+        if (q) sendMessage(q);
       });
     });
     container.querySelectorAll('[data-fb]').forEach((btn) => {
@@ -7164,6 +7746,66 @@
     });
   }
 
+  function streamRevealMessage(msg) {
+    if (!msg || !Array.isArray(msg.paragraphs) || msg.paragraphs.length <= 1) {
+      renderChats();
+      return;
+    }
+    msg._streamCount = 1;
+    renderChats();
+    const step = () => {
+      if (!state.messages.includes(msg)) return;
+      if (msg._streamCount >= msg.paragraphs.length) {
+        delete msg._streamCount;
+        renderChats();
+        return;
+      }
+      msg._streamCount += 1;
+      renderChats();
+      if (msg._streamCount < msg.paragraphs.length) {
+        setTimeout(step, 140);
+      } else {
+        setTimeout(() => {
+          delete msg._streamCount;
+          renderChats();
+        }, 120);
+      }
+    };
+    setTimeout(step, 140);
+  }
+
+  async function regenerateMessage(assistantId) {
+    const idx = state.messages.findIndex((m) => m.id === assistantId && m.role === 'assistant');
+    if (idx <= 0) return;
+    const prevUser = state.messages[idx - 1];
+    if (!prevUser || prevUser.role !== 'user') return;
+
+    const originalMsg = state.messages[idx];
+    const tempTyping = { id: `tmp-t-${Date.now()}`, role: 'assistant', typing: true };
+    state.messages[idx] = tempTyping;
+    renderChats();
+
+    try {
+      const data = await apiFetch('/api/assistant/ask', {
+        method: 'POST',
+        body: {
+          question: prevUser.text,
+          regenerate: true,
+          replaceAssistantId: assistantId
+        }
+      });
+      const rIdx = state.messages.findIndex((m) => m.id === tempTyping.id);
+      if (rIdx !== -1) state.messages[rIdx] = data.assistantMessage;
+      streamRevealMessage(data.assistantMessage);
+      showToast('Response regenerated from latest authorized policies');
+    } catch (err) {
+      const rIdx = state.messages.findIndex((m) => m.id === tempTyping.id);
+      if (rIdx !== -1) state.messages[rIdx] = originalMsg;
+      renderChats();
+      showToast(err.message || 'Could not regenerate response');
+    }
+  }
+
   async function sendMessage(rawText) {
     const text = String(rawText || '').trim();
     if (!text && !state.attachments.length) return;
@@ -7183,9 +7825,16 @@
       });
       state.messages = state.messages.filter((m) => m.id !== tempUser.id && m.id !== tempTyping.id);
       state.messages.push(data.userMessage, data.assistantMessage);
-      renderChats();
+      streamRevealMessage(data.assistantMessage);
     } catch (err) {
       state.messages = state.messages.filter((m) => m.id !== tempTyping.id);
+      state.messages.push({
+        id: `err-${Date.now()}`,
+        role: 'assistant',
+        error: true,
+        errorText: err.message || 'Connection error while searching company policies.',
+        retryQuestion: text
+      });
       renderChats();
       showToast(err.message);
     }
@@ -7363,7 +8012,7 @@
       });
 
       clearTimeout(adminKpPollTimer);
-      if ((sum.processing || 0) > 0 && state.user && (window.__nexusGetPath()) === '/admin-dashboard') {
+      if ((sum.processing || 0) > 0 && state.user && window.location.pathname === '/admin-dashboard') {
         adminKpPollTimer = setTimeout(loadAdminKnowledgeWidget, 750);
       }
     } catch (_) {}
@@ -7947,7 +8596,7 @@
         knowledge: '/admin/documents/knowledge',
         history: '/admin/documents/history'
       };
-      if ((window.__nexusGetPath()) !== routeMap[k]) {
+      if (window.location.pathname !== routeMap[k]) {
         history.pushState({}, '', routeMap[k]);
       }
       switchDmTab(k);
@@ -8040,7 +8689,7 @@
       renderDmQueue();
 
       clearTimeout(dmPollTimer);
-      if ((sum.processing || 0) > 0 && state.user && (window.__nexusGetPath()).startsWith('/admin/documents')) {
+      if ((sum.processing || 0) > 0 && state.user && window.location.pathname.startsWith('/admin/documents')) {
         dmPollTimer = setTimeout(() => {
           loadAdminDocuments();
           loadPolicies().catch(() => {});
@@ -8766,8 +9415,8 @@
   // --- Bootstrap Session & Route ---
   async function bootstrap() {
     syncResponsivePlaceholders();
-    const pathname = (window.__nexusGetPath()).replace(/\/+$/, '') || '/';
-    const params = new URLSearchParams((window.__nexusGetSearch()));
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    const params = new URLSearchParams(window.location.search);
 
     try {
       const data = await fetch('/api/auth/me', { credentials: 'same-origin' });
@@ -8780,7 +9429,7 @@
         if (PUBLIC_ROUTES.has(pathname) || pathname === '/') {
           navigateTo(getDefaultRouteForUser(json.user), { replace: true });
         } else {
-          navigateTo(pathname + (window.__nexusGetSearch()), { replace: true });
+          navigateTo(pathname + window.location.search, { replace: true });
           if (params.get('error') === 'unauthorized') {
             showAccessBanner('Unauthorized access: Administrator privileges are required to view that page.');
           }
